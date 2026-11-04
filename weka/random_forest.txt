@@ -1,0 +1,72 @@
+
+=== Classifier model (full training set) ===
+
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1 -do-not-check-capabilities
+
+Time taken to build model: 0.45 seconds
+
+Time taken to test model on training data: 0.05 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances        2111               99.9053 %
+Incorrectly Classified Instances         2                0.0947 %
+Kappa statistic                          0.9974
+Mean absolute error                      0.0232
+Root mean squared error                  0.0617
+Relative absolute error                  9.4584 %
+Root relative squared error             17.6445 %
+Total Number of Instances             2113     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 1.000    0.004    0.999      1.000    0.999      0.997    1.000     1.000     1
+                 0.993    0.000    1.000      0.993    0.997      0.996    1.000     1.000     2
+                 1.000    0.000    1.000      1.000    1.000      1.000    1.000     1.000     3
+Weighted Avg.    0.999    0.003    0.999      0.999    0.999      0.997    1.000     1.000     
+
+
+=== Confusion Matrix ===
+
+    a    b    c   <-- classified as
+ 1646    0    0 |    a = 1
+    2  290    0 |    b = 2
+    0    0  175 |    c = 3
+
+Time taken to perform cross-validation: 0.96 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances        1986               93.9896 %
+Incorrectly Classified Instances       127                6.0104 %
+Kappa statistic                          0.8313
+Mean absolute error                      0.0688
+Root mean squared error                  0.1693
+Relative absolute error                 28.042  %
+Root relative squared error             48.3983 %
+Total Number of Instances             2113     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.977    0.156    0.957      0.977    0.967      0.844    0.988     0.996     1
+                 0.767    0.024    0.839      0.767    0.801      0.772    0.979     0.892     2
+                 0.880    0.006    0.933      0.880    0.906      0.898    0.996     0.974     3
+Weighted Avg.    0.940    0.126    0.938      0.940    0.939      0.839    0.987     0.980     
+
+
+=== Confusion Matrix ===
+
+    a    b    c   <-- classified as
+ 1608   33    5 |    a = 1
+   62  224    6 |    b = 2
+   11   10  154 |    c = 3
+
