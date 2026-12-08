@@ -20,14 +20,14 @@ Cardiotocography (CTG) records the fetal heart rate and uterine contractions dur
 
 ### Google Colab (recommended)
 
-1. Open `notebooks/project.ipynb` in Google Colab (**File → Open notebook → GitHub**, paste this repository's URL).
+1. Open `se309-21-fetal-health.ipynb` (repository root) in Google Colab (**File → Open notebook → GitHub**, paste this repository's URL).
 2. **Runtime → Run all.** The notebook installs `ucimlrepo`, downloads the data from UCI itself and creates the `data/` and `images/` folders; no other step is needed. A full run takes a few minutes (random forests and cross-validation).
 
 ### Local (optional)
 
 ```
 pip install -r requirements.txt
-jupyter notebook notebooks/project.ipynb
+jupyter notebook se309-21-fetal-health.ipynb
 ```
 
 ### Weka (optional, not required)
@@ -43,8 +43,8 @@ Section 6.6 of the notebook exports the cleaned data to `data/ctg.arff` and cros
 | ZeroR (majority class) | 0.292 | 0.000 |
 | Logistic regression | 0.791 | 0.755 |
 | Decision tree (depth 5) | 0.849 | 0.878 |
-| Random forest | 0.890 | 0.863 |
-| Random forest (balanced), final model | 0.896 | 0.924 |
+| Random forest, final model | 0.890 | 0.863 |
+| Random forest (balanced) | 0.877 | 0.862 |
 
 ![Cross-validation comparison](images/model_cv_comparison.png)
 
@@ -62,12 +62,11 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 
 ```
 ├── README.md
+├── se309-21-fetal-health.ipynb   # main notebook
 ├── requirements.txt
 ├── data/                 # ctg.csv, train/test CSV files, ctg.arff (created by the notebook)
 ├── images/               # figures created by the notebook
 ├── weka/                 # Weka commands, result buffers (.txt) and saved models (.model)
-├── notebooks/
-│   └── project.ipynb     # main notebook (from the course template)
 ├── reports/
 │   └── final_report.pdf
 └── video.md              # link to the presentation video
@@ -98,4 +97,4 @@ Every member commits their own work from their own GitHub account.
 ## Report and video
 
 - Final report: [`reports/final_report.pdf`](reports/final_report.pdf)
-- Presentation video: TODO (link, added at the final; both members appear)
+- Presentation video: see [`video.md`](video.md) (TODO: YouTube link, added at the final; both members appear)

@@ -1,4 +1,4 @@
-# Libraries used by notebooks/project.ipynb
+# Libraries used by se309-21-fetal-health.ipynb
 # Lower bounds are the versions that support every function the notebook uses.
 # For exactly reproducible numbers, replace them with the versions printed by the
 # Setup cell of the notebook (e.g. scikit-learn==X.Y.Z), because results of the
