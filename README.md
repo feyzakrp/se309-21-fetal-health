@@ -74,12 +74,10 @@ A short **data note** (who, why, when/where, label, missingness, impossible valu
 
 ## Who did what
 
-<!-- TODO: fill in with the real division of work; it must match the commit history and the Contributions section of the report. -->
-
 | Member | Main responsibilities | Main files / parts |
 |---|---|---|
-| @feyzakrp | TODO | TODO |
-| @Gnsfurkan | TODO | TODO |
+| @feyzakrp | Repository set-up, problem and data note, data loading, preparation code (leakage check, duplicates, split, scaling), evaluation, limitations, README | §1–§3, §5 (code), §7, §8, `README.md` |
+| @Gnsfurkan | Dependencies, exploratory analysis, running the preparation, models and cross-validation, Weka cross-check, final clean run, report, video | §4, §5 (run), §6, §7 (final run), §9–§11, `weka/`, `reports/`, `video.md` |
 
 Every member commits their own work from their own GitHub account.
 
@@ -92,7 +90,7 @@ Every member commits their own work from their own GitHub account.
 | matplotlib, seaborn | figures | notebook §4, §6, §7 |
 | scikit-learn | split, imputation, scaling, models, cross-validation, metrics | notebook §5–§7 |
 | Weka 3.9.6 (J48, RandomForest) | cross-check of the tree and forest results | notebook §6.6, `weka/` |
-| Claude (AI assistant) | TODO: describe exactly what it was used for | TODO |
+| Claude (AI assistant, Claude Code) | helper used by Furkan Güneş: consistency review, clean re-run of the notebook, "What we see" comments in §7, source-based facts in §2 and §8, report draft, `video.md` and the contribution tables; the numbers come from the executed code | notebook §1–§3, §7–§10, `README.md`, `video.md`, `reports/` |
 
 ## Report and video
 

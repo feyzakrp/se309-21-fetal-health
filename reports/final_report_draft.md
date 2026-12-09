@@ -8,15 +8,7 @@ SE309 AI and Data Science for Innovation in Health Science · Fall 2026–27
 | Members | Feyza Karapehlivan (220201010, @feyzakrp) · Furkan Güneş (220201042, @Gnsfurkan) |
 | Repository | https://github.com/feyzakrp/se309-21-fetal-health |
 | Presentation video | TODO (YouTube link, see `video.md`) |
-| Date | TODO |
-
-<!--
-DRAFT NOTES (delete before exporting to PDF)
-- Target length 8–10 pages. Export this file to PDF as reports/final_report.pdf (e.g. paste into Word / Google Docs, insert the figures from images/, export as PDF).
-- Numbers in Sections 1–5 come from Sections 1–6 of the notebook.
-- Results numbers come from a clean "Restart and run all" (2 December 2026, local run; final model = plain random forest). After the final Colab run, check that they are unchanged.
-- Sections 2 (when/where, consent) and 8 (contributions) still need facts only you can supply.
--->
+| Date | December 2026 |
 
 ## Abstract
 
@@ -41,12 +33,12 @@ Because the classes are strongly imbalanced, a high accuracy alone says little. 
 
 1. **Who:** 2,126 fetal CTG recordings. Only pregnancies that were monitored with CTG are included. Mother's age, gestational week and other patient details are not included, and it is unknown whether several recordings come from the same mother.
 2. **Why:** The recordings were processed automatically by the SisPorto software and classified by experts to develop and evaluate CTG analysis. They were not collected for this prediction task.
-3. **When and where:** Portugal; the dataset was donated by D. Ayres de Campos and J. Bernardes (Faculty of Medicine, University of Porto). Years and hospitals are not stated in the public sources. TODO: add them if you can access the full paper.
+3. **When and where:** Portugal; the dataset was donated by D. Ayres de Campos and J. Bernardes (Faculty of Medicine, University of Porto). Years and hospitals are not stated in the public sources. We could not access the full paper, so they are not reported here.
 4. **Label:** `NSP` is the fetal state (1 Normal, 2 Suspect, 3 Pathological), the consensus of three expert obstetricians. It is the experts' reading of the trace, not a measured clinical outcome. Class shares are 77.8 % / 13.9 % / 8.3 % (1,655 / 295 / 176 recordings).
 5. **Missing values:** none (0 NaN). Zeros are not hidden missing values: the columns where 0 would be impossible (`LB`, `ASTV`, `MSTV`, `Width`, `Min`, `Max`, `Mode`, `Mean`, `Median`) contain none. One caveat is that 40 % of the Pathological recordings have `MLTV` exactly 0 (Normal 3.9 %); we keep them but cannot tell whether this is a true signal or a software artefact.
 6. **Impossible values:** all baseline heart rates (106–160 bpm) and percentage columns are plausible. One recording has `Mean` (137) above `Max` (126) and is handled by a domain rule. There are 13 duplicated rows and an extreme right tail in `FM`.
 7. **Timing and leakage:** the 10-class morphologic pattern `CLASS` comes from the same expert reading as `NSP` and is excluded as a feature.
-8. **Consent:** not stated on the UCI page or in the paper's abstract; the data are public (CC BY 4.0), anonymised numeric features without identifiers. TODO: check the full paper if accessible.
+8. **Consent:** not stated on the UCI page or in the paper's abstract; the data are public (CC BY 4.0), anonymised numeric features without identifiers. We could not access the full paper, so we cannot confirm an ethics statement.
 
 **What the exploration showed.** The classes are strongly imbalanced (Figure 1): a model that always answers "Normal" is right 77.8 % of the time but never finds a pathological recording. `ASTV` separates Normal from the other two classes (medians 41 / 63 / 65), accelerations (`AC`) are present in 70 % of Normal recordings but only about 16 % of the others, and prolonged decelerations (`DP`) occur almost only in Pathological recordings (53 % vs about 5 %). The Pathological class is the most heterogeneous one, which already suggested that it mixes several patterns. Several histogram features are almost the same information (`Mean`, `Median`, `Mode`, r = 0.91–0.96), and no single feature has a rank correlation with the label much above |0.5|.
 
@@ -86,6 +78,8 @@ Because the classes are strongly imbalanced, a high accuracy alone says little. 
 
 ### 4.1 Model comparison
 
+![Cross-validated model comparison](../images/model_cv_comparison.png)
+
 | Model | CV macro-F1 (mean ± SD) | CV recall Pathological (mean ± SD) | Test macro-F1 | Test recall Suspect | Test recall Pathological |
 |---|---|---|---|---|---|
 | ZeroR | 0.292 ± 0.000 | 0.000 ± 0.000 | 0.292 | 0.000 | 0.000 |
@@ -104,6 +98,8 @@ Because the classes are strongly imbalanced, a high accuracy alone says little. 
 **Final model.** By our criterion (best cross-validated macro-F1) the final model is the plain random forest. It also has the best test macro-F1 (0.907) and finds 52 of 73 suspect and 40 of 44 pathological test recordings.
 
 *Figure 3: Cross-validation comparison (`images/model_cv_comparison.png`).*
+
+![Confusion matrices on the test set](../images/results_confusion_matrices.png)
 
 ### 4.2 Errors that matter
 
@@ -127,6 +123,10 @@ With 44 Pathological and 73 Suspect test recordings, a single recording moves a 
 The intervals are wide. Differences of a few points between the forests are therefore within noise.
 
 ### 4.4 ROC, precision–recall and threshold
+
+![ROC and precision–recall curves](../images/results_roc_pr_curves.png)
+
+![Threshold tuning for the Pathological class](../images/results_threshold_tuning.png)
 
 - **Curves:** one-vs-rest ROC AUC is 0.991 (Normal), 0.974 (Suspect) and 0.995 (Pathological). Average precision is 0.997, 0.891 and 0.972, against class shares of 0.779, 0.138 and 0.083. For the rare classes, the precision–recall curve is the more informative one, because ROC hides false alarms behind the large Normal class.
 - **Threshold:** lowering the threshold for Pathological finds more pathological recordings but costs precision. The threshold chosen on out-of-fold F2 is t = 0.2. Applied once to the test set, it raises the Pathological recall from 0.909 to 0.955 (42 instead of 40 of 44), and no pathological recording is called Normal any more. The cost is 13 instead of 1 false alarms for Pathological and a lower Suspect recall (0.630 instead of 0.712).
@@ -188,17 +188,17 @@ Future work:
 
 ## 7. Contributions
 
-TODO (both members, in your own words; must match the commit history and Section 9 of the notebook).
+Both members commit from their own GitHub accounts (5 commits each); the division below matches the commit history and Section 9 of the notebook.
 
 | Member | Responsibilities | Notebook sections / files | Approx. share |
 |---|---|---|---|
-| Feyza Karapehlivan (@feyzakrp) | TODO | TODO | TODO |
-| Furkan Güneş (@Gnsfurkan) | TODO | TODO | TODO |
+| Feyza Karapehlivan (@feyzakrp) | Repository set-up, problem and data note, data loading, preparation code, evaluation, limitations, README | §1–§3, §5, §7, §8 | ~50 % (5 of 10 commits) |
+| Furkan Güneş (@Gnsfurkan) | Dependencies, exploratory analysis, running the preparation, models, cross-validation, Weka cross-check, final clean run, report, video | §4, §5, §6, §7, §9–§11 | ~50 % (5 of 10 commits) |
 
 ## 8. External code, libraries and AI tools
 
 - **Libraries:** pandas, NumPy, scikit-learn, matplotlib, seaborn and `ucimlrepo` (versions in `requirements.txt`), plus Weka 3.9.6.
-- **Claude:** TODO, describe exactly what it was used for, as in Section 10 of the notebook.
+- **Claude (Claude Code, Anthropic):** used by Furkan Güneş as a helper, as described in Section 10 of the notebook: consistency review, clean re-run, short interpretation comments in Section 7, source-based facts in Sections 2 and 8, this report draft and the contribution tables. All numbers come from the executed notebook code.
 
 ## References
 
